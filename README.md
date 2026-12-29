@@ -1,10 +1,10 @@
 # EventBank shell
 
-The host application of the [EventBank](https://github.com/marcelo-roman/eventbank-platform) micro-frontends. It owns the frame (top bar, navigation, routes, theme) and the session: it signs people in with Keycloak and hands each remote what it needs to call the API.
+The host application of the [EventBank](https://github.com/marceloroman-labs/eventbank-platform) micro-frontends. It owns the frame (top bar, navigation, routes, theme) and the session: it signs people in with Keycloak and hands each remote what it needs to call the API.
 
 ## Signing in
 
-The shell is the `eventbank-web` public client in [eventbank-identity](https://github.com/marcelo-roman/eventbank-identity) and uses [`oidc-client-ts`](https://github.com/authts/oidc-client-ts) for the authorization code flow with **PKCE (S256)**:
+The shell is the `eventbank-web` public client in [eventbank-identity](https://github.com/marceloroman-labs/eventbank-identity) and uses [`oidc-client-ts`](https://github.com/authts/oidc-client-ts) for the authorization code flow with **PKCE (S256)**:
 
 - **Sign in** and **Open your account** redirect to Keycloak; the second adds `prompt=create` to land on the sign-up form.
 - `/callback` exchanges the code and the `code_verifier` for tokens, then returns to the page the person wanted.
@@ -45,7 +45,7 @@ pnpm install
 pnpm dev          # http://localhost:5173, API proxied to the gateway on :5100
 ```
 
-`public/config.json` points at Keycloak on :8180 and at the remotes on ports 5174 to 5179. To run everything at once, use [eventbank-platform](https://github.com/marcelo-roman/eventbank-platform).
+`public/config.json` points at Keycloak on :8180 and at the remotes on ports 5174 to 5179. To run everything at once, use [eventbank-platform](https://github.com/marceloroman-labs/eventbank-platform).
 
 ## License
 
